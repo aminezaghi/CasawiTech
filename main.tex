@@ -1,0 +1,387 @@
+\documentclass[12pt,a4paper]{report}
+
+% ==========================================
+% PACKAGES
+% ==========================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{sectsty}
+
+% ==========================================
+% CONFIGURATION DES MARGES ET LIENS
+% ==========================================
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Rapport de Projet - CasawiTech},
+}
+
+% ==========================================
+% DESIGN & STYLES (En-têtes, Pieds de page, Titres)
+% ==========================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.5pt}
+
+\chapterfont{\color{darkgray}\huge\bfseries}
+\sectionfont{\color{blue!80!black}\Large\bfseries}
+\subsectionfont{\color{blue!60!black}\large\bfseries}
+
+% ==========================================
+% CONFIGURATION POUR LE CODE (LISTINGS)
+% ==========================================
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+\lstset{style=mystyle}
+
+\begin{document}
+
+% ==========================================
+% PAGE DE GARDE
+% ==========================================
+\begin{titlepage}
+    \begin{center}
+        % Logo de l'école
+        \includegraphics[width=0.5\textwidth]{logo_ecole.png}\\[1cm]
+        
+        
+        {\Large \textbf{Rapport de Projet}}\\[1cm]
+        
+        {\large \textbf{Module : Développement Web}}\\[1.5cm]
+        
+        % Titre du projet
+        \rule{\linewidth}{0.8mm} \\[0.5cm]
+        {\huge \bfseries CasawiTech \\[0.3cm] \Large Plateforme E-Commerce de Matériel Gaming \\[0.4cm] }
+        \rule{\linewidth}{0.8mm} \\[2.5cm]
+        
+        \begin{minipage}{0.45\textwidth}
+            \begin{flushleft} \large
+                \emph{Réalisé par :}\\
+                \vspace{0.2cm}
+                \textbf{Amine Zaghi} % À remplir
+            \end{flushleft}
+        \end{minipage}
+        \hfill
+        \begin{minipage}{0.45\textwidth}
+            \begin{flushright} \large
+                \emph{Encadré par :} \\
+                \vspace{0.2cm}
+                \textbf{Abdelouahed Tricha} % À remplir
+            \end{flushright}
+        \end{minipage}
+        
+        \vfill
+        
+        {\large Année Universitaire : 2025 - 2026}\\[1cm]
+    \end{center}
+\end{titlepage}
+
+% ==========================================
+% REMERCIEMENTS
+% ==========================================
+\chapter*{Remerciements}
+\addcontentsline{toc}{chapter}{Remerciements}
+Je tiens tout d'abord à adresser mes plus vifs remerciements à mon encadrant(e) pour son soutien indéfectible, ses conseils judicieux et le temps précieux qu'il a consacré pour me guider tout au long du module de Développement Web. La réalisation de cette plateforme e-commerce complète n'aurait pas été possible sans ses directives claires concernant les bonnes pratiques de développement, la conception d'architectures sécurisées, et l'intégration des technologies modernes.
+\newpage
+
+% ==========================================
+% TABLE DES MATIÈRES
+% ==========================================
+\tableofcontents
+\newpage
+
+% ==========================================
+% CHAPITRE 1 : INTRODUCTION
+% ==========================================
+\chapter{Introduction Générale}
+
+\section{Contexte du Projet}
+Dans le cadre du module académique de Développement Web, il m'a été confié la tâche de concevoir, développer et déployer une application web dynamique, interactive et complète de bout en bout. Pour répondre à ces exigences, j'ai choisi de créer \textbf{CasawiTech}. 
+
+CasawiTech se présente comme une plateforme e-commerce premium et entièrement fonctionnelle. Elle est spécialement dédiée à la vente de matériel électronique de pointe pour le gaming, incluant des composants PC, des périphériques haut de gamme, des chaises et bureaux ergonomiques, ainsi que des setups complets prêts à l'emploi. Conçue à travers une interface moderne et esthétique, la plateforme ambitionne d'offrir une expérience d'achat fluide, intuitive et visuellement impressionnante pour les joueurs, les créateurs de contenu et les passionnés de technologie.
+
+Ce projet a été développé en tant que projet individuel. Il englobe la création d'une architecture full-stack robuste et sécurisée. Le système global comprend une vitrine dynamique et attrayante pour les clients, un tableau de bord d'administration extrêmement détaillé pour le suivi des ventes, un module d'authentification entièrement sécurisé, ainsi qu'un système de panier d'achat et de passage en caisse (checkout) intégré et performant.
+
+\section{Objectifs du Projet}
+L'objectif fondamental de ce projet est de consolider et de mettre en pratique de manière concrète les concepts avancés du développement web full-stack, en couvrant à la fois le Front-End, le Back-End et la modélisation des données. Les principaux axes de développement sont les suivants :
+
+\begin{itemize}
+    \item \textbf{La conception d'une base de données relationnelle structurée} (MySQL / MariaDB) capable de gérer simultanément les profils utilisateurs, l'historique détaillé des connexions, les catégories de produits, la gestion des stocks, ainsi que le suivi complexe des commandes et des informations de livraison.
+    \item \textbf{Le développement back-end avec PHP (Vanilla)} pour orchestrer la logique métier complexe. Cela inclut la gestion rigoureuse des sessions utilisateurs et du routage des pages. L'accent a été mis sur la sécurité en utilisant exclusivement \texttt{PDO (PHP Data Objects)} pour exécuter des requêtes préparées, éliminant ainsi les risques d'injections SQL.
+    \item \textbf{Le développement front-end dynamique et responsive} combinant HTML5 et PHP. J'ai utilisé le framework utilitaire \textbf{Tailwind CSS} pour concevoir rapidement une interface utilisateur (UI) moderne et adaptable à tous les écrans. De plus, j'ai intégré \textbf{JavaScript (Vanilla)}, \textbf{GSAP} et \textbf{Anime.js} pour enrichir l'expérience utilisateur avec des micro-animations avancées, des effets déclenchés par le défilement et des transitions fluides. Enfin, \textbf{Chart.js} a été utilisé pour la visualisation des données analytiques dans le panneau d'administration, et \textbf{FontAwesome} pour l'intégration d'icônes vectorielles évolutives.
+\end{itemize}
+
+% ==========================================
+% CHAPITRE 2 : ANALYSE DES BESOINS
+% ==========================================
+\chapter{Analyse et Spécifications des Besoins}
+
+Cette étape cruciale du cycle de développement consiste à identifier, analyser et définir précisément les fonctionnalités attendues du système global afin de répondre aux exigences spécifiques des différents acteurs interagissant avec la plateforme CasawiTech.
+
+\section{Besoins Fonctionnels}
+L'architecture fonctionnelle de la plateforme CasawiTech est méticuleusement segmentée en deux espaces distincts : l'espace client (destiné aux visiteurs et aux acheteurs) et l'espace administrateur (destiné à la gestion de la boutique).
+
+\subsection{Fonctionnalités de l'Espace Utilisateur / Client}
+L'interface client a été pensée pour faciliter la découverte des produits et fluidifier le tunnel d'achat :
+\begin{itemize}
+    \item \textbf{Système d'Authentification Avancé} : Les utilisateurs peuvent s'inscrire, se connecter et se déconnecter de manière sécurisée. Le système va plus loin en gardant une trace précise de l'historique des connexions (horodatage) et des adresses IP des utilisateurs pour des raisons de sécurité et d'audit.
+    \item \textbf{Exploration du Catalogue de Produits} : Les clients ont la possibilité de naviguer intuitivement à travers un catalogue segmenté en plusieurs catégories précises : \textit{Chair and Desk, Components, Full Setup, Laptops, PC Gamers}, et \textit{Peripherals}.
+    \item \textbf{Fiches Produits Détaillées} : Chaque produit dispose d'une page dédiée affichant des informations exhaustives, telles que le prix actuel, l'ancien prix (pour mettre en évidence les réductions), la disponibilité en stock (quantité restante), une description complète et des images de haute qualité.
+    \item \textbf{Panier d'Achat Dynamique} : Les utilisateurs peuvent ajouter des produits à leur panier, mettre à jour les quantités souhaitées, et supprimer des articles de manière dynamique avant de procéder au paiement.
+    \item \textbf{Processus de Commande (Checkout) Sécurisé} : Un flux de validation de commande clair permettant de collecter les informations de livraison nécessaires (adresse complète, ville, code postal, pays) de manière structurée.
+    \item \textbf{Tableau de Bord Personnel} : Chaque client dispose d'un espace personnel pour consulter l'historique complet et le statut de ses commandes, mettre à jour son profil, et utiliser la fonctionnalité dédiée au suivi des expéditions (\texttt{track\_order.php}).
+    \item \textbf{Design Entièrement Responsive} : Une interface utilisateur adaptative qui offre une navigation sans faille, que ce soit sur un ordinateur de bureau, une tablette ou un smartphone.
+\end{itemize}
+
+\subsection{Fonctionnalités de l'Espace Administrateur}
+Le panneau d'administration centralise tous les outils nécessaires à la gestion de la boutique en ligne :
+\begin{itemize}
+    \item \textbf{Tableau de Bord Analytique (\texttt{admin\_dashboard.php})} : Un centre de contrôle offrant des statistiques en temps réel sur les performances de la boutique. L'administrateur peut visualiser le revenu total généré, le nombre de commandes, le nombre d'utilisateurs inscrits, et les taux de conversion. Des graphiques interactifs générés par Chart.js mettent en évidence les revenus par rapport aux profits.
+    \item \textbf{Gestion Complète du Catalogue (CRUD)} : L'administrateur possède des droits étendus pour ajouter de nouveaux produits, modifier les fiches existantes (prix, descriptions, liens d'images, catégories), gérer minutieusement les quantités en stock et supprimer des articles obsolètes.
+    \item \textbf{Suivi et Gestion des Commandes} : Un espace dédié permettant de visualiser toutes les commandes passées par les clients et de faire évoluer leur statut de traitement (en attente, en cours de traitement, expédiée, livrée, annulée).
+    \item \textbf{Gestion du Fichier Client} : Un module permettant de consulter la base de données des utilisateurs enregistrés, d'accéder à leurs informations de contact et d'analyser leur historique d'achat spécifique via l'interface \texttt{view\_customer.php}.
+\end{itemize}
+
+\section{Diagramme des Cas d'Utilisation}
+Le diagramme des cas d'utilisation ci-dessous modélise schématiquement les interactions entre le système e-commerce et ses trois acteurs principaux : le visiteur non identifié, le client connecté, et l'administrateur de la plateforme.
+
+\begin{lstlisting}[caption={Diagramme des Cas d'Utilisation (Code Mermaid)}]
+flowchart TD
+    Visiteur((Visitor))
+    Client((Logged-in Client))
+    Admin((Administrator))
+
+    subgraph "CasawiTech System"
+        UC1["Browse Product Catalog"]
+        UC2["View Product Details"]
+        UC3["Add Product to Cart"]
+        UC4["Create Account (Register)"]
+        UC5["Login"]
+        
+        UC6["Place Order (Checkout)"]
+        UC7["Track Order Status"]
+        UC8["Manage Profile"]
+        
+        UC9["View Analytics Dashboard"]
+        UC10["Manage Products & Stock (CRUD)"]
+        UC11["Manage Orders & Statuses"]
+        UC12["View Customer List"]
+    end
+
+    Visiteur --> UC1
+    Visiteur --> UC2
+    Visiteur --> UC3
+    Visiteur --> UC4
+    Visiteur --> UC5
+
+    Visiteur -.-> |"Authenticates and becomes"| Client
+
+    Client --> UC1
+    Client --> UC2
+    Client --> UC3
+    Client --> UC6
+    Client --> UC7
+    Client --> UC8
+
+    Admin --> UC9
+    Admin --> UC10
+    Admin --> UC11
+    Admin --> UC12
+\end{lstlisting}
+
+% ==========================================
+% CHAPITRE 3 : CONCEPTION ET ARCHITECTURE
+% ==========================================
+\chapter{Conception du Système et Architecture}
+
+La phase de conception constitue l'épine dorsale du projet. Elle permet de traduire les spécifications fonctionnelles en une architecture logicielle optimisée et en un modèle de données relationnel structuré capable de soutenir l'activité de la boutique.
+
+\section{Architecture Globale et Flux de l'Application}
+L'architecture de CasawiTech a été pensée pour être à la fois modulaire, performante et hautement sécurisée :
+\begin{itemize}
+    \item \textbf{Gestion des Sessions et de l'Authentification :} L'application s'appuie sur le mécanisme natif des sessions PHP (initié par \texttt{session\_start()}). Au moment de la connexion réussie d'un utilisateur, son identifiant unique et son rôle (\texttt{admin} ou \texttt{user}) sont enregistrés dans la variable superglobale \texttt{\$\_SESSION}. Toutes les pages sensibles de l'application vérifient systématiquement la présence et la validité de ces variables avant de générer le contenu, garantissant ainsi un routage sécurisé.
+    \item \textbf{Connexion Sécurisée à la Base de Données (PDO) :} L'intégralité des interactions avec le système de gestion de base de données MySQL s'effectue via l'interface PDO (PHP Data Objects). L'utilisation stricte de requêtes préparées (\texttt{\$stmt = \$conn->prepare()}) assure une protection absolue contre les vulnérabilités d'injection SQL. Afin d'optimiser l'utilisation de la mémoire et des ressources du serveur, un modèle de conception Singleton (\texttt{getPDO()}) a été implémenté dans le fichier \texttt{config.php}, garantissant la création d'une seule connexion active par requête HTTP.
+    \item \textbf{Intégration Frontend Premium et Animée :} L'interface visuelle a été conçue sans faire appel à des templates CMS lourds. J'ai utilisé le framework CSS \textbf{Tailwind CSS} (intégré via CDN) pour appliquer des classes utilitaires permettant un style sur mesure, configurable depuis le fichier \texttt{tailwind.config.js}. Pour donner vie à cette interface et lui conférer une identité "Premium", les bibliothèques d'animation \textbf{GSAP (GreenSock)} et \textbf{Anime.js} ont été greffées pour déclencher des effets visuels fluides lors du défilement des pages, sans pour autant impacter négativement les performances.
+    \item \textbf{Tableau de Bord Analytique et Reporting :} Le panneau \texttt{admin\_dashboard.php} agit comme un puissant outil de reporting. Il exécute des requêtes SQL d'agrégation complexes (\texttt{SUM}, \texttt{COUNT}, \texttt{GROUP BY}) pour consolider les données brutes des commandes en métriques financières exploitables (revenus, bénéfices, taux de conversion). Ces données sont ensuite formatées et transmises à la bibliothèque \textbf{Chart.js} pour générer des représentations visuelles claires et interactives de l'évolution des ventes.
+\end{itemize}
+
+\section{Modélisation de la Base de Données (MCD / ERD)}
+Pour assurer la cohérence et l'intégrité des informations de la boutique, la base de données relationnelle (nommée \texttt{produit}) a été normalisée et scindée en 6 tables interconnectées :
+
+\begin{enumerate}
+    \item \textbf{\texttt{users}} : Le répertoire central des utilisateurs inscrits.
+    \begin{itemize}
+        \item Colonnes principales : \texttt{id} (INT, Clé primaire), \texttt{username} (VARCHAR unique), \texttt{password} (VARCHAR sécurisé par hachage), \texttt{email} (VARCHAR), \texttt{role} (ENUM limitant les valeurs à 'admin' ou 'user').
+        \item Horodatages : \texttt{created\_at} et \texttt{updated\_at}.
+    \end{itemize}
+    
+    \item \textbf{\texttt{login\_history}} : Une table d'audit permettant de tracer l'activité des utilisateurs.
+    \begin{itemize}
+        \item Colonnes principales : \texttt{id} (INT), \texttt{user\_id} (INT, Clé étrangère liée à la table \texttt{users}), \texttt{login\_time} (DATETIME), \texttt{ip\_address} (VARCHAR).
+    \end{itemize}
+    
+    \item \textbf{\texttt{produit}} : Le catalogue regroupant toutes les références matérielles.
+    \begin{itemize}
+        \item Colonnes principales : \texttt{id} (INT), \texttt{name} (VARCHAR), \texttt{prix} (DECIMAL pour la précision monétaire), \texttt{old\_price} (DECIMAL, utilisé pour afficher les promotions), \texttt{description} (TEXT), \texttt{lien} (TEXT pour l'URL de l'image), \texttt{category} (VARCHAR), \texttt{stock\_quantity} (INT).
+    \end{itemize}
+    
+    \item \textbf{\texttt{orders}} : La table maîtresse enregistrant les transactions globales.
+    \begin{itemize}
+        \item Colonnes principales : \texttt{id} (INT), \texttt{user\_id} (INT, Clé étrangère), \texttt{total\_amount} (DECIMAL), \texttt{payment\_method} (VARCHAR, avec comme valeur par défaut 'cash\_on\_delivery'), \texttt{status} (VARCHAR pour suivre l'évolution de la commande).
+    \end{itemize}
+    
+    \item \textbf{\texttt{order\_items}} : La table de jointure (relation Many-to-Many) détaillant le contenu de chaque commande.
+    \begin{itemize}
+        \item Colonnes principales : \texttt{id} (INT), \texttt{order\_id} (INT, Clé étrangère liée à \texttt{orders}), \texttt{product\_id} (INT, Clé étrangère liée à \texttt{produit}), \texttt{quantity} (INT représentant le nombre d'articles achetés), \texttt{price} (DECIMAL figeant le prix d'achat au moment de la commande).
+    \end{itemize}
+    
+    \item \textbf{\texttt{delivery\_info}} : La table dédiée aux informations logistiques et d'expédition.
+    \begin{itemize}
+        \item Colonnes principales : \texttt{id} (INT), \texttt{order\_id} (INT, Clé étrangère), \texttt{name} (VARCHAR), \texttt{email} (VARCHAR), \texttt{address} (TEXT), \texttt{city} (VARCHAR), \texttt{postal\_code} (VARCHAR), \texttt{country} (VARCHAR).
+    \end{itemize}
+\end{enumerate}
+
+Le diagramme entité-relation ci-dessous illustre visuellement la manière dont ces différentes tables sont liées entre elles pour garantir l'intégrité référentielle du système e-commerce.
+
+\begin{lstlisting}[caption={Diagramme Entité-Relation (Code Mermaid)}]
+erDiagram
+    USERS ||--o{ ORDERS : "places"
+    USERS ||--o{ LOGIN_HISTORY : "generates"
+    ORDERS ||--|{ ORDER_ITEMS : "contains"
+    PRODUIT ||--o{ ORDER_ITEMS : "included in"
+    ORDERS ||--|| DELIVERY_INFO : "has"
+
+    USERS {
+        int id PK
+        string username
+        string password
+        string email
+        string role "admin/user"
+        datetime created_at
+    }
+
+    LOGIN_HISTORY {
+        int id PK
+        int user_id FK
+        datetime login_time
+        string ip_address
+    }
+
+    PRODUIT {
+        int id PK
+        string name
+        decimal prix
+        decimal old_price
+        text description
+        string category
+        int stock_quantity
+    }
+
+    ORDERS {
+        int id PK
+        int user_id FK
+        decimal total_amount
+        string payment_method
+        string status "pending/shipped/etc."
+    }
+
+    ORDER_ITEMS {
+        int id PK
+        int order_id FK
+        int product_id FK
+        int quantity
+        decimal price
+    }
+
+    DELIVERY_INFO {
+        int id PK
+        int order_id FK
+        string name
+        string email
+        string address
+        string city
+        string postal_code
+    }
+\end{lstlisting}
+
+% ==========================================
+% CHAPITRE 4 : RÉALISATION ET IMPLÉMENTATION
+% ==========================================
+\chapter{Réalisation et Implémentation}
+
+\section{Outils et Environnement Technologique}
+Le développement de la plateforme s'est appuyé sur une sélection rigoureuse de technologies modernes, éprouvées et robustes pour couvrir l'ensemble du spectre full-stack :
+\begin{itemize}
+    \item \textbf{Langages Web Standard} : Utilisation approfondie de HTML5 pour la sémantique de la page, CSS3 pour la mise en forme de base, et JavaScript (ES6+) pour manipuler le DOM de manière asynchrone et fluide. Le langage PHP a été sélectionné pour assurer tout le traitement logique côté serveur.
+    \item \textbf{Système de Gestion de Base de Données (SGBD)} : MySQL / MariaDB, administré localement pour concevoir, tester et valider l'architecture relationnelle des tables et les relations de clés étrangères.
+    \item \textbf{Framework de Conception Visuelle} : Tailwind CSS, un framework utilitaire qui a permis d'accélérer considérablement le processus de création d'interfaces réactives tout en maintenant une grande flexibilité de personnalisation.
+    \item \textbf{Bibliothèques JavaScript Spécialisées} : L'intégration de GSAP (GreenSock Animation Platform) et Anime.js a transformé une interface statique en une expérience utilisateur riche grâce à des animations de défilement complexes. Par ailleurs, la bibliothèque Chart.js s'est avérée indispensable pour traduire les données de vente brutes de l'administrateur en graphiques analytiques compréhensibles.
+\end{itemize}
+
+\section{Défis Techniques Rencontrés et Solutions Apportées}
+
+Le processus de développement d'un système e-commerce complet de type "from scratch" sans recourir à un CMS existant (comme WordPress ou Magento) a soulevé plusieurs défis techniques importants. Voici comment ces obstacles ont été surmontés :
+
+\begin{enumerate}
+    \item \textbf{Défi majeur : Sécuriser les identifiants des clients et protéger l'intégrité de la base de données.}
+    \newline Dans le contexte d'une plateforme e-commerce, la sécurité des données est primordiale. L'un des risques majeurs était l'exploitation de failles d'injection SQL lors de l'authentification ou du traitement des commandes. 
+    \newline \textbf{Solution déployée :} J'ai systématiquement implémenté l'interface de connexion PDO avec l'utilisation stricte de requêtes préparées pour la moindre interaction avec la base de données. En complément, les mots de passe des utilisateurs ne sont jamais stockés en clair, mais sont chiffrés en utilisant les algorithmes de hachage de mots de passe robustes natifs de PHP, rendant ainsi le vol d'identifiants inopérant.
+    
+    \item \textbf{Défi de conception : Créer une interface utilisateur attrayante et "premium" sans impacter les temps de chargement des pages.}
+    \newline Les clients cibles de CasawiTech (les gamers) sont sensibles à l'esthétique et aux performances. Il fallait donc une interface dynamique qui se charge instantanément.
+    \newline \textbf{Solution déployée :} L'utilisation de templates volumineux a été écartée au profit de Tailwind CSS, permettant un style modulaire qui génère un fichier CSS final extrêmement léger. Les animations, cruciales pour l'aspect premium, ont été confiées à GSAP. Ces animations ont été soigneusement ciblées pour s'exécuter avec un impact minimal sur les performances globales du navigateur, garantissant une navigation extrêmement réactive.
+    
+    \item \textbf{Défi d'architecture des données : Associer correctement une seule commande à plusieurs produits distincts dans un environnement relationnel.}
+    \newline Un panier d'achat typique contient plusieurs articles différents avec des quantités variées. Relier directement la table des commandes à celle des produits de manière unique était impossible sans dupliquer les enregistrements.
+    \newline \textbf{Solution déployée :} J'ai procédé à une modélisation avancée de la base de données relationnelle en introduisant une table de jointure indispensable nommée \texttt{order\_items}. Cette table agit comme un pont établissant une relation de type "Plusieurs-à-Plusieurs" (Many-to-Many) entre la table \texttt{orders} et la table \texttt{produit}. Elle permet non seulement d'associer un nombre illimité de produits à une commande, mais aussi de figer le prix d'achat au moment de la transaction, protégeant ainsi l'historique des commandes contre les futures variations de prix du catalogue.
+\end{enumerate}
+
+
+% ==========================================
+% CONCLUSION
+% ==========================================
+\chapter{Conclusion Générale}
+
+Le développement intégral du projet CasawiTech a constitué un exercice d'apprentissage inestimable, me permettant de synthétiser et de mettre en œuvre la totalité des connaissances acquises durant le module de Développement Web. Ce projet démontre avec succès l'application concrète des principes modernes de l'ingénierie logicielle web, en combinant avec harmonie une architecture back-end en PHP extrêmement robuste avec un front-end hautement interactif, animé et adaptatif.
+
+En concevant cette plateforme à partir de zéro, j'ai pu appréhender tous les aspects critiques du cycle de vie d'une application e-commerce professionnelle. De la fluidité de la navigation dans le catalogue de produits à la gestion complexe du panier d'achat, en passant par le système de paiement sécurisé, jusqu'à la création d'un panneau de supervision administrative puissant, chaque composant a été codé avec une attention particulière portée à la sécurité, aux performances et à l'expérience utilisateur.
+
+Ce travail individuel m'a confronté aux réalités du métier de développeur full-stack. J'ai dû relever des défis concrets liés à l'architecture de bases de données relationnelles complexes, à l'application de normes de sécurité strictes contre les cybermenaces courantes (injections SQL, sécurisation des mots de passe), et à l'intégration pointue de bibliothèques front-end modernes. En définitive, CasawiTech représente une vitrine parfaite et fonctionnelle de mes compétences techniques en développement web full-stack, et pose des bases solides pour mes futurs projets professionnels.
+
+\end{document}

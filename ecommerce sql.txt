@@ -1,0 +1,211 @@
+ecommerce sql
+
+db name produit
+
+db tables : 
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    role ENUM('admin', 'user') DEFAULT 'user',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+
+CREATE TABLE login_history (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  login_time DATETIME NOT NULL,
+  ip_address VARCHAR(45),
+  FOREIGN KEY (user_id) REFERENCES users(id),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+
+CREATE TABLE produit (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    prix DECIMAL(10, 2) NOT NULL,
+    old_price DECIMAL(10, 2) DEFAULT NULL,
+    description TEXT,
+    lien TEXT,
+    category VARCHAR(100),
+    stock_quantity INT DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+
+CREATE TABLE orders (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    total_amount DECIMAL(10,2) NOT NULL,
+    payment_method VARCHAR(50) DEFAULT 'cash_on_delivery',
+    status VARCHAR(50) DEFAULT 'pending',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+
+CREATE TABLE order_items (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT NOT NULL,
+    product_id INT NOT NULL,
+    quantity INT NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (order_id) REFERENCES orders(id),
+    FOREIGN KEY (product_id) REFERENCES produit(id) ,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE delivery_info (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    address TEXT NOT NULL,
+    city VARCHAR(100) NOT NULL,
+    postal_code VARCHAR(20) NOT NULL,
+    country VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+
+
+
+product data :
+
+
+INSERT INTO produit (id, name, prix, old_price, description, lien, category, stock_quantity)
+VALUES
+(1, 'Nouvel Arrivage SETUP Gamer UltraPC R5 3500X RTX3060 12GB', 7499.00, NULL, 'Setup gamer complet avec processeur AMD Ryzen 5 3500X et carte graphique NVIDIA RTX3060 12GB', 'https://www.ultrapc.ma/51334-medium_default/setup-gamer-ultrapc-r5-5500-rtx3050-6gb-mp251-100hz-hybrok-hpg200-pack-4in1.jpg', 'Full Setup', 8),
+(2, 'Nouvel Arrivage SETUP Gamer UltraPC R5 5600 RTX3060 12GB', 8199.00, NULL, 'Setup gamer complet avec processeur AMD Ryzen 5 5600 et carte graphique NVIDIA RTX3060 12GB', 'https://www.ultrapc.ma/51329-medium_default/setup-gamer-ultrapc-r5-5500-rtx3060-12gb-xg2522f-180hz-hybrok-hpg200-pack-4in1.jpg', 'Full Setup', 5),
+(3, 'Nouvel Arrivage SETUP Gamer UltraPC R5 5500 RTX3060 12GB', 7899.00, NULL, 'Setup gamer complet avec processeur AMD Ryzen 5 5500 et carte graphique NVIDIA RTX3060 12GB', 'https://www.ultrapc.ma/51329-medium_default/setup-gamer-ultrapc-r5-5500-rtx3060-12gb-xg2522f-180hz-hybrok-hpg200-pack-4in1.jpg', 'Full Setup', 7),
+(4, 'Nouvel Arrivage SETUP Gamer UltraPC Ryzen PRO 5655G', 4999.00, NULL, 'Setup gamer complet avec processeur AMD Ryzen PRO 5655G et graphiques intégrés', 'https://www.ultrapc.ma/51329-medium_default/setup-gamer-ultrapc-r5-5500-rtx3060-12gb-xg2522f-180hz-hybrok-hpg200-pack-4in1.jpg', 'Full Setup', 12),
+(5, 'Nouvel Arrivage SETUP Gamer UltraPC R5 5600 RTX3050 6GB', 6799.00, NULL, 'Setup gamer complet avec processeur AMD Ryzen 5 5600 et carte graphique NVIDIA RTX3050 6GB', 'https://www.ultrapc.ma/51329-medium_default/setup-gamer-ultrapc-r5-5500-rtx3060-12gb-xg2522f-180hz-hybrok-hpg200-pack-4in1.jpg', 'Full Setup', 4),
+(6, 'Nouvel Arrivage SETUP Gamer UltraPC R5 3500X RTX3050 6GB', 6099.00, NULL, 'Setup gamer complet avec processeur AMD Ryzen 5 3500X et carte graphique NVIDIA RTX3050 6GB', 'https://www.ultrapc.ma/51329-medium_default/setup-gamer-ultrapc-r5-5500-rtx3060-12gb-xg2522f-180hz-hybrok-hpg200-pack-4in1.jpg', 'Full Setup', 9),
+(7, 'Setup Gamer Complet UltraPC', 7899.00, NULL, 'Configuration gamer complète avec écran', 'https://www.ultrapc.ma/51329-medium_default/setup-gamer-ultrapc-r5-5500-rtx3060-12gb-xg2522f-180hz-hybrok-hpg200-pack-4in1.jpg', 'Full Setup', 6),
+(8, 'Setup Gamer Complet UltraPC', 6399.00, NULL, 'Configuration gamer complète avec écran', 'https://www.ultrapc.ma/45711-home_default/full-setup-gamer-ultrapc-ryzen-5-3600-xg2522f-k-hpg200-fighter-skilldesk-redline.jpg', 'Full Setup', 11),
+(9, 'Setup Gamer Complet UltraPC', 9599.00, NULL, 'Configuration gamer complète avec écran', 'https://www.ultrapc.ma/45617-home_default/setup-gamer-ultrapc-ryzen-5-3600-16gb256-xtrmlab-xg2522f-245-180hz-fast-ssdrx6600-hybrok-hpg200-pack-4in1-.jpg', 'Full Setup', 3),
+(10, 'Setup Gamer Complet UltraPC', 9399.00, NULL, 'Configuration gamer complète avec écran', 'https://www.ultrapc.ma/45552-home_default/full-setup-gamer-ultrapc-ryzen-5-3600-xg2522f-k-hpg200-fighter-skilldesk-redline.jpg', 'Full Setup', 7);
+
+
+
+
+
+INSERT INTO produit (name, prix, old_price, description, lien, category, stock_quantity) VALUES
+('Skillchairs Ergo Aria Black', 1399.00, NULL, 'Chaise ergonomique Skillchairs Ergo Aria Black, design élégant et confort optimal pour un usage professionnel ou gaming.', 'https://www.ultrapc.ma/46321-home_default/skillchairs-ergo-aria-black.jpg', 'Chair and Desk', 23),
+('Skillchairs Ergo Aria Grey', 1399.00, NULL, 'Chaise ergonomique Skillchairs Ergo Aria Grey, couleur grise moderne avec un excellent support lombaire.', 'https://www.ultrapc.ma/46329-home_default/skillchairs-ergo-estrella.jpg', 'Chair and Desk', 15),
+('Skillchairs Ergo Estrella', 1599.00, NULL, 'Chaise ergonomique haut de gamme Skillchairs Ergo Estrella, design premium et ajustements multiples.', 'https://www.ultrapc.ma/46352-home_default/skillchairs-ergo-aurora.jpg', 'Chair and Desk', 8),
+('Skillchairs Ergo Aurora', 1799.00, NULL, 'Chaise ergonomique Skillchairs Ergo Aurora, modèle haut de gamme avec des matériaux de qualité supérieure.', 'https://www.ultrapc.ma/45897-home_default/skillchairs-ergo-aria-grey.jpg', 'Chair and Desk', 12),
+('Skilldesk Redline', 2999.00, NULL, 'Bureau gamer Skilldesk Redline, large surface de travail et design agressif pour les gamers exigeants.', 'https://www.ultrapc.ma/45053-home_default/skilldesk-redline.jpg', 'Chair and Desk', 5),
+('Skillchairs SC5 Carbon', 2499.00, NULL, 'Chaise gamer Skillchairs SC5 Carbon, design racing avec des matériaux haute résistance et confort optimal.', 'https://www.ultrapc.ma/38366-home_default/skillchairs-sc5-carbon-chaisebureau.jpg', 'Chair and Desk', 17),
+('XTRMLAB Grid Floor Mat', 249.00, NULL, 'Tapis de sol XTRMLAB Grid pour chaise de bureau, protection du sol et stabilité améliorée.', 'https://www.ultrapc.ma/43701-home_default/xtrmlab-grid-floor-mat.jpg', 'Chair and Desk', 32),
+('GTRONE I Floor Mat', 299.00, NULL, 'Tapis de sol GTRONE I pour chaise de bureau/gaming, grande taille et matériau résistant.', 'https://www.ultrapc.ma/17200-large_default/gtrone-i-floor-mat.jpg', 'Chair and Desk', 21),
+('GTRONE II Floor Mat', 349.00, NULL, 'Tapis de sol premium GTRONE II, version améliorée avec meilleure protection pour vos sols.', 'https://www.ultrapc.ma/43770-home_default/gtrone-i-floor-mat.jpg', 'Chair and Desk', 14),
+('Skillchairs SC5 Baron', 2199.00, NULL, 'Chaise gamer Skillchairs SC5 Baron, design ergonomique et matériaux de qualité pour des sessions prolongées.', 'https://www.ultrapc.ma/43773-home_default/gtrone-ii-floor-mat.jpg', 'Chair and Desk', 9);
+
+
+
+
+
+
+INSERT INTO produit (name, prix, description, lien, category, stock_quantity)
+VALUES
+(
+  'ASUS ROG STRIX SCAR 16 G634JZ',
+  32999.00,
+  'Laptop gaming haut de gamme avec écran 16", processeur Intel Core i9, RTX 4080 12GB, 32GB DDR5, 1TB SSD',
+  'https://www.ultrapc.ma/pc-portables-gamer/8920-asus-rog-zephyrus-g14-403ui-q24w-amd-ryzen-9-8945hs-32gb-ddr5-1tb-ssd-rtx-4070-tgp-90w-14-3k-oled-sans-emballage.html',
+  'Laptops',
+  5
+),
+(
+  'ASUS TUF Gaming A15 TUF506NC-HN013',
+  8499.00,
+  'PC portable gaming avec processeur AMD Ryzen 7, RTX 3050 4GB, 16GB DDR4, 512GB SSD, écran 15.6" 144Hz',
+  'https://www.ultrapc.ma/51071-home_default/asus-tuf-gaming-a15-tuf506nc-hn013-amd-r5-7535hs-16gb-ddr5-512gb-ssd-rtx3050-4gb-156-144hz-emballage-ouvert.jpg',
+  'Laptops',
+  12
+),
+(
+  'Acer Nitro 5 AN515-58',
+  9999.00,
+  'Laptop gaming avec Intel Core i5-12450H, NVIDIA RTX 4060 8GB, 16GB DDR5, 512GB SSD, écran 15.6" FHD 144Hz',
+  'https://www.ultrapc.ma/38124-home_default/acer-nitro-5-an517-55-54ek-i5-12450h-16gb-512gb-ssd-rtx4060-8gb-173-144hz-ips.jpg',
+  'Laptops',
+  8
+),
+(
+  'Alienware Area-51m R2',
+  48990.00,
+  'Laptop gaming de bureau avec processeur Intel Core i9, RTX 3080 16GB, 32GB DDR4, 1TB SSD + 1TB HDD, écran 17.3" FHD 360Hz',
+  'https://www.ultrapc.ma/44805-home_default/alienware-m18-r2-intel-core-i9-14900hx-32gb-1tb-ssd-rtx4080-18-win11-sans-emballage.jpg',
+  'Laptops',
+  3
+),
+(
+  'MSI Katana GF76 12UE',
+  13499.00,
+  'PC portable gaming avec Intel Core i7-12700H, RTX 3060 6GB, 16GB DDR4, 512GB SSD, écran 17.3" FHD 144Hz',
+  'https://www.ultrapc.ma/47690-home_default/msi-katana-a15-ai-ryzen-7-8845hs-16gb-ddr5-512gb-ssd-rtx4060-156-2k-ips-sans-emballage.jpg',
+  'Laptops',
+  7
+);
+
+
+
+
+
+
+
+
+
+
+INSERT INTO produit (name, prix, description, lien, category, stock_quantity)
+VALUES
+('PC Gamer UltraPC Core i5 12600KF / RTX 4060', 10999.00, 'PC de gaming équipé d\'un processeur Intel Core i5-12600KF, carte graphique NVIDIA RTX 4060, 16 Go de RAM DDR4, 512 Go SSD, idéal pour les jeux en Full HD.', 'https://www.ultrapc.ma/41030-home_default/pc-gamer-ultrapc-core-i5-12600kf-512gb-ssd-16gb-rtx4060.jpg', 'PC Gamers', 5),
+
+('PC Gamer UltraPC Ryzen 9 7950X3D / RTX 4080', 25499.00, 'Configuration haut de gamme avec processeur AMD Ryzen 9 7950X3D, carte graphique NVIDIA RTX 4080, 32 Go de RAM DDR5, 1 To SSD, pour des performances extrêmes.', 'https://www.ultrapc.ma/36744-home_default/pc-gamer-ultrapc-ryzen-9-7950x3d-2tb-ssd-64gb-ddr5-rtx4090-24gb.jpg', 'PC Gamers', 3),
+
+('PC Gamer UltraPC Intel Core i5 13400F / RTX 4060 Ti', 11499.00, 'PC de gaming performant avec processeur Intel Core i5-13400F, carte graphique NVIDIA RTX 4060 Ti, 16 Go de RAM DDR4, 512 Go SSD, adapté aux jeux AAA.', 'https://www.ultrapc.ma/43647-home_default/pc-gamer-ultrapc-intel-core-i5-13400f-512gb-ssd-16gb-rtx4060.jpg', 'PC Gamers', 4),
+
+('PC Gamer UltraPC Ryzen 5 5600X / RTX 4060 Ti', 9999.00, 'Configuration équilibrée avec processeur AMD Ryzen 5 5600X, carte graphique NVIDIA RTX 4060 Ti, 16 Go de RAM DDR4, 512 Go SSD, pour une expérience de jeu fluide.', 'https://www.ultrapc.ma/43598-home_default/pc-gamer-ultrapc-ryzen-5-5600x-16gb-512gb-ssd-rtx3060-12gb.jpg', 'PC Gamers', 6),
+
+('PC Gamer UltraPC Ryzen 5 4600G / Radeon Vega 7', 5499.00, 'PC d\'entrée de gamme avec processeur AMD Ryzen 5 4600G, carte graphique intégrée Radeon Vega 7, 16 Go de RAM DDR4, 512 Go SSD, pour les jeux légers.', 'https://www.ultrapc.ma/45006-home_default/pc-gamer-ultrapc-ryzen-4600g-512gb-ssd-16gb-radeon-vega7.jpg', 'PC Gamers', 8);
+
+
+
+
+
+
+
+
+
+INSERT INTO produit (name, prix, description, lien, category, stock_quantity)
+VALUES
+('Mars Gaming MCPRGB3FR Combo 4in1', 349.00, 'Pack 4-en-1 comprenant un clavier TKL H-Mech RED, une souris RGB 3200 DPI, un casque stéréo et un tapis de souris, idéal pour les gamers débutants.', 'https://www.ultrapc.ma/30919-home_default/mars-gaming-mcprgb3fr-combo-4in1.jpg', 'Peripherals', 20),
+
+('Redragon S137 Combo 4in1', 399.00, 'Ensemble complet incluant un clavier filaire, une souris, un casque et un tapis de souris, offrant une solution économique pour les joueurs.', 'https://www.ultrapc.ma/42229-home_default/redragon-s137-combo-4in1.jpg', 'Peripherals', 15),
+
+('Mars Gaming MSBX Black', 199.00, 'Barre de son compacte de 10W RMS avec éclairage RGB, conçue pour une immersion sonore dans les jeux vidéo.', 'https://www.ultrapc.ma/33506-home_default/mars-gaming-msbx-black.jpg', 'Peripherals', 12),
+
+('Corsair ST100 RGB', 799.00, 'Support de casque en aluminium avec éclairage RGB personnalisable et carte son intégrée pour une expérience audio immersive.', 'https://www.ultrapc.ma/18421-home_default/corsair-st100-rgb.jpg', 'Peripherals', 8),
+
+('BUNDLE Logitech G309 + G435 + G515 TKL', 1999.00, 'Pack Logitech comprenant une souris G309, un casque G435 et un clavier G515 TKL, offrant une expérience gaming sans fil de haute qualité.', 'https://www.ultrapc.ma/49187-home_default/bundle-logitech-g309-g435-g515-tkl.jpg', 'Peripherals', 5);
+
+
+
+
+
+
+
+
+
+
